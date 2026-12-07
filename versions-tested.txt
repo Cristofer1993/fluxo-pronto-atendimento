@@ -1,0 +1,11 @@
+# Versões diretas observadas no ambiente Linux de teste; não é lockfile completo.
+PySide6==6.8.3
+SQLAlchemy==2.0.59
+psycopg==3.3.9
+psycopg-binary==3.3.9
+argon2-cffi==25.1.0
+fastapi==0.141.1
+uvicorn==0.52.1
+httpx==0.28.1
+pydantic==2.13.4
+pytest==9.2.0
