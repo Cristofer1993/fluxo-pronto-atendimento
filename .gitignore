@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.log
+build/
+dist/
+*.spec
+certs/
+*.pem
+*.key
+secrets/
