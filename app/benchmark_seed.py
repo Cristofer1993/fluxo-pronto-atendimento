@@ -5,8 +5,15 @@ from pathlib import Path
 from datetime import date, timedelta
 
 def main():
-    if len(sys.argv)!=2:
-        raise SystemExit("Uso: python -m app.benchmark_seed caminho-novo.sqlite3")
+       if path.suffix != ".sqlite3":
+        raise SystemExit("Escolha um arquivo com extensão .sqlite3.")
+    try:
+        # Reserva o arquivo exclusivamente, evitando sobrescrita concorrente.
+        path.touch(exist_ok=False)
+    except FileExistsError:
+        raise SystemExit("O arquivo já existe. Escolha um banco SQLite novo.")
+    except OSError:
+        raise SystemExit("Não foi possível criar o arquivo SQLite.")
     path=Path(sys.argv[1]).resolve()
     if path.exists() or path.suffix!=".sqlite3":
         raise SystemExit("Escolha um arquivo SQLite novo, com extensão .sqlite3.")
